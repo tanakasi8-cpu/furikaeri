@@ -194,6 +194,7 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
       <button class="btn-sub btn-sub-t" onclick="doTeacher()">👩‍🏫 先生モード</button>
       <button class="btn-sub" onclick="showPage('pgSetting')">⚙️ 先生設定</button>
     </div>
+    <button onclick="resetApiKey()" style="margin-top:12px;background:none;border:none;color:#94a3b8;font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit;">🔑 APIキーを入力しなおす</button>
   </div>
 </div>
 
@@ -407,6 +408,11 @@ function lsSet(k,v) { try { localStorage.setItem(k,v); } catch(e) {} }
 function lsRemove(k) { try { localStorage.removeItem(k); } catch(e) {} }
 
 // ===== APIキー設定 =====
+function resetApiKey() {
+  lsRemove('furi_apikey');
+  showPage('pgApiKey');
+  document.getElementById('apiKeyInput').value = '';
+}
 function saveApiKey() {
   var k = document.getElementById('apiKeyInput').value.trim();
   if (!k) { showToast('APIキーをにゅうりょくしてください'); return; }
