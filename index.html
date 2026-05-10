@@ -6,55 +6,66 @@
 <title>ふりかえりアプリ</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF6FF;color:#1a2a3a;font-size:16px;}
+body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF6FF;color:#1a2a3a;font-size:16px;height:100vh;overflow:hidden;}
 
-/* ===== ページ切り替え ===== */
-.page{display:none;position:fixed;inset:0;overflow-y:auto;background:#EEF6FF;}
+/* ページ */
+.page{position:fixed;inset:0;display:none;overflow-y:auto;background:#EEF6FF;}
 .page.show{display:block;}
 
-/* ===== ログイン ===== */
-#pgLogin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#dbeafe,#ede9fe);}
+/* ===== APIキー設定画面 ===== */
+#pgApiKey{background:linear-gradient(135deg,#dbeafe,#ede9fe);display:flex;align-items:center;justify-content:center;padding:20px;}
+.apikey-box{background:#fff;border-radius:20px;padding:36px 28px;width:100%;max-width:420px;box-shadow:0 4px 24px rgba(0,0,0,0.12);text-align:center;}
+.apikey-box h1{font-size:20px;font-weight:700;color:#2563eb;margin-bottom:8px;}
+.apikey-box p{color:#64748b;font-size:13px;margin-bottom:20px;line-height:1.6;}
+.apikey-input{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:monospace;margin-bottom:10px;}
+.apikey-input:focus{outline:none;border-color:#2563eb;}
+.btn-apikey{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-apikey:hover{background:#1d4ed8;}
+.apikey-note{font-size:11px;color:#94a3b8;margin-top:10px;}
+
+/* ===== ログイン画面 ===== */
+#pgLogin{background:linear-gradient(135deg,#dbeafe,#ede9fe);display:flex;align-items:center;justify-content:center;padding:20px;}
 .login-box{background:#fff;border-radius:20px;padding:36px 28px;width:100%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,0.12);text-align:center;}
-.login-star{font-size:64px;display:block;margin-bottom:12px;}
-.login-box h1{font-size:22px;font-weight:700;color:#2563eb;margin-bottom:6px;}
-.login-box p{color:#64748b;font-size:14px;margin-bottom:24px;}
-.form-label{display:block;text-align:left;font-size:14px;font-weight:700;margin-bottom:6px;color:#334155;}
-.form-select{width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;margin-bottom:16px;cursor:pointer;}
+.login-star{font-size:64px;display:block;margin-bottom:10px;}
+.login-box h1{font-size:22px;font-weight:700;color:#2563eb;margin-bottom:4px;}
+.login-box p{color:#64748b;font-size:14px;margin-bottom:22px;}
+.form-label{display:block;text-align:left;font-size:14px;font-weight:700;margin-bottom:5px;color:#334155;}
+.form-select{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;margin-bottom:14px;cursor:pointer;}
 .form-select:focus{outline:none;border-color:#2563eb;}
-.btn-start{width:100%;padding:16px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px;}
+.btn-start{width:100%;padding:15px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px;}
 .btn-start:hover{background:#1d4ed8;}
 .login-sub{display:flex;gap:10px;}
-.btn-teacher{flex:1;padding:12px;border:2px solid #f59e0b;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;background:#fffbeb;color:#92400e;}
-.btn-setting{flex:1;padding:12px;border:2px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;background:#f8fafc;color:#475569;}
+.btn-sub{flex:1;padding:11px 8px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;border:2px solid #e2e8f0;background:#f8fafc;color:#475569;}
+.btn-sub-t{border-color:#f59e0b;color:#92400e;background:#fffbeb;}
 
-/* ===== アプリ本体 ===== */
-#pgApp{min-height:100vh;}
-.hdr{background:#2563eb;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:100;}
+/* ===== アプリ画面 ===== */
+#pgApp{background:#EEF6FF;}
+.hdr{background:#2563eb;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(37,99,235,0.3);}
 .hdr-btn{background:rgba(255,255,255,0.2);border:none;border-radius:16px;padding:7px 12px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
 .hdr-title{flex:1;text-align:center;font-size:15px;font-weight:700;}
-.hdr-user{font-size:13px;font-weight:700;background:rgba(255,255,255,0.2);border-radius:16px;padding:7px 12px;white-space:nowrap;}
+.hdr-user{font-size:13px;font-weight:700;background:rgba(255,255,255,0.2);border-radius:16px;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;}
 
 .content{padding:16px;max-width:680px;margin:0 auto;padding-bottom:80px;}
 
-/* ===== タブナビ ===== */
-.tab-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #e2e8f0;display:grid;grid-template-columns:repeat(3,1fr);z-index:100;}
-.tab-btn{display:flex;flex-direction:column;align-items:center;padding:9px 4px 12px;border:none;background:none;font-family:inherit;font-size:11px;font-weight:700;color:#94a3b8;cursor:pointer;gap:2px;}
+/* タブナビ */
+.tab-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #e2e8f0;display:grid;grid-template-columns:repeat(3,1fr);z-index:100;box-shadow:0 -2px 10px rgba(0,0,0,0.06);}
+.tab-btn{display:flex;flex-direction:column;align-items:center;padding:9px 4px 12px;border:none;background:none;font-family:inherit;font-size:11px;font-weight:700;color:#94a3b8;cursor:pointer;gap:3px;}
 .tab-btn .ticon{font-size:22px;}
 .tab-btn.active{color:#2563eb;}
 
-/* ===== カード ===== */
+/* カード */
 .card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.07);}
 .card-title{font-size:15px;font-weight:700;margin-bottom:14px;}
 .sec-label{font-size:12px;font-weight:700;color:#64748b;margin:12px 0 8px;letter-spacing:.05em;}
 
-/* チップ */
+/* 科目チップ */
 .chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px;}
 .chip{padding:7px 14px;border:2px solid #e2e8f0;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;font-family:inherit;}
 .chip.on{background:#2563eb;color:#fff;border-color:#2563eb;}
 
 /* 気持ち */
 .feel-row{display:flex;gap:10px;justify-content:center;margin-bottom:4px;}
-.feel-btn{font-size:36px;cursor:pointer;opacity:.25;border:none;background:none;transition:opacity .15s,transform .15s;}
+.feel-btn{font-size:36px;cursor:pointer;opacity:.25;border:none;background:none;}
 .feel-btn.on{opacity:1;transform:scale(1.2);}
 
 /* テキストエリア */
@@ -66,7 +77,7 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 .star-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
 .star-label{font-size:13px;color:#64748b;font-weight:700;min-width:78px;}
 .star-group{display:flex;gap:3px;}
-.star{font-size:26px;cursor:pointer;opacity:.2;transition:opacity .1s;}
+.star{font-size:26px;cursor:pointer;opacity:.2;}
 .star.on{opacity:1;}
 
 /* ボタン */
@@ -75,24 +86,25 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 .btn-purple{background:#7c3aed;color:#fff;}
 .btn-purple:disabled{background:#c4b5fd;cursor:not-allowed;}
 .btn-blue{background:#2563eb;color:#fff;}
-.btn-sm{padding:9px 16px;font-size:14px;width:auto;margin-top:0;}
 .btn-orange{background:#f59e0b;color:#fff;}
+.btn-sm{padding:9px 16px;font-size:14px;width:auto;margin-top:0;}
+.btn-red{background:#dc2626;color:#fff;}
 
 /* AIボックス */
 .ai-box{background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:10px;padding:14px;margin-top:12px;font-size:14px;line-height:1.8;display:none;}
 .ai-box.show{display:block;}
 .ai-label{font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:8px;}
-.loading-dots{display:flex;gap:5px;}
+.dots{display:flex;gap:5px;align-items:center;}
 .dot{width:7px;height:7px;border-radius:50%;background:#7c3aed;animation:blink 1.2s infinite;}
 .dot:nth-child(2){animation-delay:.2s;}
 .dot:nth-child(3){animation-delay:.4s;}
 @keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
 
 /* OCR */
-.ocr-zone{border:3px dashed #e2e8f0;border-radius:14px;padding:24px;text-align:center;position:relative;cursor:pointer;transition:.2s;}
+.ocr-zone{border:3px dashed #e2e8f0;border-radius:14px;padding:24px;text-align:center;position:relative;cursor:pointer;}
 .ocr-zone:hover{border-color:#2563eb;background:#eff6ff;}
-.ocr-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
-.ocr-preview{max-width:100%;border-radius:10px;margin-top:12px;display:none;max-height:220px;object-fit:contain;}
+.ocr-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.ocr-preview{max-width:100%;border-radius:10px;margin-top:12px;display:none;max-height:200px;object-fit:contain;}
 .ocr-progress{margin-top:10px;display:none;}
 .prog-bar{background:#e2e8f0;border-radius:6px;height:8px;margin-top:4px;overflow:hidden;}
 .prog-fill{background:#2563eb;height:100%;border-radius:6px;transition:width .3s;}
@@ -101,7 +113,7 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 
 /* 履歴 */
 .hist-card{border-left:4px solid #2563eb;background:#eff6ff;border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:10px;}
-.hist-meta{font-size:12px;color:#64748b;margin-bottom:5px;display:flex;flex-wrap:wrap;gap:5px;}
+.hist-meta{font-size:12px;color:#64748b;margin-bottom:5px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
 .hist-text{font-size:14px;line-height:1.7;}
 .hist-ai{background:#f5f3ff;border-radius:8px;padding:8px 10px;margin-top:7px;font-size:13px;color:#5b21b6;}
 .hist-tc{background:#fffbeb;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px;color:#78350f;}
@@ -111,22 +123,25 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 .filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
 .fc{padding:5px 12px;border:2px solid #e2e8f0;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;background:#fff;font-family:inherit;}
 .fc.on{background:#2563eb;color:#fff;border-color:#2563eb;}
+.empty{text-align:center;padding:40px 20px;color:#94a3b8;}
+.empty-icon{font-size:48px;margin-bottom:10px;}
 
 /* 先生パネル */
 .teacher-panel{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:18px;margin-bottom:14px;}
 .teacher-panel h3{color:#78350f;font-size:15px;font-weight:700;margin-bottom:12px;}
-.file-drop{border:2px dashed #f59e0b;border-radius:10px;padding:16px;text-align:center;position:relative;background:#fff;cursor:pointer;margin-bottom:10px;}
-.file-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
 .all-item{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;border-left:4px solid #2563eb;box-shadow:0 1px 6px rgba(0,0,0,0.06);}
 .all-name{font-size:13px;font-weight:700;color:#2563eb;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
 .tc-input{width:100%;padding:9px 11px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;font-family:inherit;margin-top:8px;}
 .tc-save-btn{background:#f59e0b;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px;font-family:inherit;}
 
-/* 設定パネル（ページ内表示） */
-#pgSetting{min-height:100vh;background:#f8fafc;padding:20px;}
-.setting-box{background:#fff;border-radius:14px;padding:22px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.07);}
-.setting-box h2{font-size:16px;font-weight:700;margin-bottom:14px;}
-.setting-input{width:100%;padding:11px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;font-family:monospace;margin-bottom:10px;}
+/* 先生設定ページ */
+#pgSetting{background:#f8fafc;}
+.setting-hdr{background:#2563eb;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;}
+.setting-hdr-btn{background:rgba(255,255,255,0.2);border:none;border-radius:12px;padding:7px 12px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.setting-content{padding:16px;max-width:600px;margin:0 auto;padding-bottom:40px;}
+.setting-box{background:#fff;border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.07);}
+.setting-box h2{font-size:15px;font-weight:700;margin-bottom:14px;}
+.setting-input{width:100%;padding:11px;border:2px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:monospace;margin-bottom:10px;}
 .setting-input:focus{outline:none;border-color:#2563eb;}
 .name-chip{display:inline-flex;align-items:center;gap:4px;background:#dbeafe;color:#1d4ed8;padding:3px 8px 3px 10px;border-radius:16px;font-size:12px;font-weight:600;margin:2px;}
 .name-chip button{background:none;border:none;cursor:pointer;color:#dc2626;font-size:14px;padding:0;line-height:1;}
@@ -138,29 +153,24 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 /* トースト */
 .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(10px);background:#1e293b;color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:999;pointer-events:none;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-.empty{text-align:center;padding:40px 20px;color:#94a3b8;}
-.empty-icon{font-size:48px;margin-bottom:10px;}
 </style>
 </head>
 <body>
 
-<!-- ===== APIキー初回設定モーダル ===== -->
-<div id="apiModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;border-radius:20px;padding:32px 24px;width:100%;max-width:420px;box-shadow:0 8px 40px rgba(0,0,0,0.2)">
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="font-size:48px;margin-bottom:8px">🔑</div>
-      <h2 style="font-size:18px;font-weight:700;color:#1e293b;margin-bottom:6px">APIキーの設定</h2>
-      <p style="font-size:13px;color:#64748b">先生がAnthropicのAPIキーを入力してください。一度入力すると次回から不要です。</p>
-    </div>
-    <input type="password" id="apiModalInput" placeholder="sk-ant-..." style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:monospace;margin-bottom:14px">
-    <button onclick="saveApiFromModal()" style="width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit">💾 保存してはじめる</button>
-    <p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:12px">APIキーはこの端末にだけ保存されます</p>
+<!-- ===== APIキー設定画面 ===== -->
+<div id="pgApiKey" class="page show">
+  <div class="apikey-box">
+    <div style="font-size:56px;margin-bottom:10px">🔑</div>
+    <h1>APIキーの設定</h1>
+    <p>先生がAnthropicのAPIキーを入力してください。<br>一度入力すると次回から不要です。</p>
+    <input type="password" class="apikey-input" id="apiKeyInput" placeholder="sk-ant-api03-...">
+    <button class="btn-apikey" onclick="saveApiKey()">💾 保存してはじめる</button>
+    <p class="apikey-note">APIキーはこの端末にだけ保存されます。外部には送信されません。</p>
   </div>
 </div>
 
-<!-- ===== ログインページ ===== -->
-<div id="pgLogin" class="page show">
+<!-- ===== ログイン画面 ===== -->
+<div id="pgLogin" class="page">
   <div class="login-box">
     <span class="login-star">🌟</span>
     <h1>ふりかえりアプリ</h1>
@@ -181,13 +191,13 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
     </select>
     <button class="btn-start" onclick="doLogin()">はじめる ▶</button>
     <div class="login-sub">
-      <button class="btn-teacher" onclick="doTeacher()">👩‍🏫 先生モード</button>
-      <button class="btn-setting" onclick="showPage('pgSetting')">⚙️ 先生設定</button>
+      <button class="btn-sub btn-sub-t" onclick="doTeacher()">👩‍🏫 先生モード</button>
+      <button class="btn-sub" onclick="showPage('pgSetting')">⚙️ 先生設定</button>
     </div>
   </div>
 </div>
 
-<!-- ===== アプリページ ===== -->
+<!-- ===== アプリ画面 ===== -->
 <div id="pgApp" class="page">
   <div class="hdr">
     <button class="hdr-btn" onclick="goHome()">🏠 ホーム</button>
@@ -195,11 +205,9 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
     <div class="hdr-user" id="hdrUser"></div>
   </div>
 
-  <!-- タブコンテンツ -->
   <div class="content">
-
     <!-- かく -->
-    <div id="tabWrite" class="tab-content">
+    <div id="tabWrite">
       <div class="card">
         <div class="card-title">📝 きょうのふりかえり</div>
         <div class="sec-label">かもく</div>
@@ -230,7 +238,7 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
         <div class="char-count"><span id="charNum">0</span>文字</div>
         <div class="star-row" style="margin-top:12px">
           <span class="star-label">がんばり度</span>
-          <div class="star-group" id="sgEffort">
+          <div class="star-group" id="sgE">
             <span class="star" onclick="setStar('e',1)">⭐</span>
             <span class="star" onclick="setStar('e',2)">⭐</span>
             <span class="star" onclick="setStar('e',3)">⭐</span>
@@ -240,7 +248,7 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
         </div>
         <div class="star-row">
           <span class="star-label">わかった度</span>
-          <div class="star-group" id="sgUnder">
+          <div class="star-group" id="sgU">
             <span class="star" onclick="setStar('u',1)">⭐</span>
             <span class="star" onclick="setStar('u',2)">⭐</span>
             <span class="star" onclick="setStar('u',3)">⭐</span>
@@ -279,7 +287,7 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
     </div>
 
     <!-- きろく -->
-    <div id="tabHistory" class="tab-content" style="display:none">
+    <div id="tabHistory" style="display:none">
       <div class="filter-row">
         <button class="fc on" onclick="setFilter('all',this)">すべて</button>
         <button class="fc" onclick="setFilter('国語',this)">国語</button>
@@ -299,24 +307,20 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
     </div>
 
     <!-- みんな -->
-    <div id="tabAll" class="tab-content" style="display:none">
+    <div id="tabAll" style="display:none">
       <div class="teacher-panel">
         <h3>👩‍🏫 みんなのふりかえり</h3>
-        <button class="btn btn-blue" onclick="loadFromStorage()" style="margin-bottom:10px">🔄 このChromebookのデータをよむ</button>
-        <div class="file-drop">
-          <input type="file" accept=".json" multiple onchange="loadFromJSON(event)">
+        <button class="btn btn-blue" onclick="loadStorage()" style="margin-bottom:10px">🔄 このChromebookのデータをよむ</button>
+        <div style="border:2px dashed #f59e0b;border-radius:10px;padding:16px;text-align:center;position:relative;background:#fff;cursor:pointer">
+          <input type="file" accept=".json" multiple onchange="loadJSON(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%">
           <div style="font-size:28px;margin-bottom:4px">📂</div>
           <p style="color:#94a3b8;font-size:13px">JSONファイルをよみこむ（複数可）</p>
         </div>
       </div>
-      <div id="allList">
-        <div class="empty"><div class="empty-icon">👆</div><p>うえのボタンをおしてください</p></div>
-      </div>
+      <div id="allList"><div class="empty"><div class="empty-icon">👆</div><p>うえのボタンをおしてください</p></div></div>
     </div>
+  </div>
 
-  </div><!-- /content -->
-
-  <!-- タブナビ -->
   <div class="tab-nav">
     <button class="tab-btn active" id="tn0" onclick="switchTab(0)">
       <span class="ticon">✏️</span><span>かく</span>
@@ -332,12 +336,16 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 
 <!-- ===== 先生設定ページ ===== -->
 <div id="pgSetting" class="page">
-  <div style="padding:14px;background:#2563eb;color:#fff;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;">
-    <button onclick="showPage('pgLogin')" style="background:rgba(255,255,255,0.2);border:none;border-radius:12px;padding:7px 12px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">← もどる</button>
+  <div class="setting-hdr">
+    <button class="setting-hdr-btn" onclick="showPage('pgLogin')">← もどる</button>
     <span style="font-size:15px;font-weight:700;">⚙️ 先生設定</span>
   </div>
-  <div style="padding:16px;max-width:600px;margin:0 auto;padding-bottom:40px;">
-
+  <div class="setting-content">
+    <div class="setting-box">
+      <h2>🔑 APIキーの変更</h2>
+      <input type="password" class="setting-input" id="stApiKey" placeholder="sk-ant-...">
+      <button class="btn btn-blue" onclick="changeApiKey()">💾 APIキーを変更</button>
+    </div>
     <div class="setting-box">
       <h2>👥 クラス・名前の管理</h2>
       <div id="nameList"></div>
@@ -347,13 +355,13 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
           <option value="3">3年生</option><option value="4">4年生</option>
           <option value="5">5年生</option><option value="6">6年生</option>
         </select>
-        <input type="text" class="add-input" id="addName" placeholder="なまえをにゅうりょく">
+        <input type="text" class="add-input" id="addName" placeholder="なまえ">
         <button class="add-btn" onclick="addName()">追加</button>
       </div>
     </div>
     <div class="setting-box">
       <h2>📤 データのエクスポート</h2>
-      <p style="font-size:13px;color:#64748b;margin-bottom:10px">じぶんのふりかえりデータをJSONファイルでほぞんします</p>
+      <p style="font-size:13px;color:#64748b;margin-bottom:10px">じぶんのふりかえりをJSONファイルでほぞんします</p>
       <button class="btn btn-blue" onclick="exportData()">📤 エクスポート</button>
     </div>
   </div>
@@ -362,161 +370,136 @@ body{font-family:'Hiragino Maru Gothic ProN','Meiryo',sans-serif;background:#EEF
 <div class="toast" id="toast"></div>
 
 <script>
-// ===== 設定 =====
-var API_KEY_DEFAULT = ''; // APIキーはアプリ起動時に入力してください
-
 var DEFAULT_NAMES = {
-  "1": ["さくら","たろう","はなこ","けんた","みゆ","りょう","あおい","そうた"],
-  "2": ["ゆうと","のぞみ","こうき","まい","たくみ","りか","しんや","えみ"],
-  "3": ["ひろき","さやか","だいき","みお","けいすけ","あやか","ともや","ゆい"],
-  "4": ["かずや","なな","しょうた","ここな","れん","あみ","はると","さき"],
-  "5": ["蓮","陽菜","大翔","結衣","颯太","莉子","悠斗","美咲"],
-  "6": ["翔","明日香","拓海","さくら","健太","愛美","剛","千夏"]
+  "1":["さくら","たろう","はなこ","けんた","みゆ","りょう","あおい","そうた"],
+  "2":["ゆうと","のぞみ","こうき","まい","たくみ","りか","しんや","えみ"],
+  "3":["ひろき","さやか","だいき","みお","けいすけ","あやか","ともや","ゆい"],
+  "4":["かずや","なな","しょうた","ここな","れん","あみ","はると","さき"],
+  "5":["蓮","陽菜","大翔","結衣","颯太","莉子","悠斗","美咲"],
+  "6":["翔","明日香","拓海","さくら","健太","愛美","剛","千夏"]
 };
-
-// ===== 状態 =====
+var TABS = ['tabWrite','tabHistory','tabAll'];
+var TITLES = ['✏️ かく','📚 きろく','👥 みんな'];
 var currentUser = null;
 var currentSubject = '';
 var currentFeel = '';
 var effortVal = 0;
 var underVal = 0;
 var histFilter = 'all';
-var currentTab = 0;
 
 // ===== 起動 =====
 document.addEventListener('DOMContentLoaded', function() {
-  try {
-    var u = localStorage.getItem('furi_user');
-    if (u) {
-      currentUser = JSON.parse(u);
-      showApp();
-    }
-  } catch(e) {}
-  loadSettingPage();
-  // APIキーが未設定の場合はモーダルを表示
-  var existingKey = '';
-  try { existingKey = localStorage.getItem('furi_apikey') || ''; } catch(e) {}
-  if (!existingKey) {
-    document.getElementById('apiModal').style.display = 'flex';
+  var key = lsGet('furi_apikey');
+  if (key) {
+    // APIキーあり→ログイン画面へ
+    showPage('pgLogin');
+    var u = lsGet('furi_user');
+    if (u) { try { currentUser = JSON.parse(u); showApp(); } catch(e) {} }
+  } else {
+    // APIキーなし→APIキー設定画面
+    showPage('pgApiKey');
   }
 });
 
-// ===== APIキーモーダル =====
-function saveApiFromModal() {
-  var k = document.getElementById('apiModalInput').value.trim();
-  if (!k || k.indexOf('sk-ant-') !== 0) {
-    alert('正しいAPIキーを入力してください（sk-ant- で始まります）');
-    return;
-  }
-  try { localStorage.setItem('furi_apikey', k); } catch(e) {}
-  document.getElementById('apiModal').style.display = 'none';
-  showToast('✅ APIキーを保存しました！');
+// ===== localStorage安全ラッパー =====
+function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+function lsSet(k,v) { try { localStorage.setItem(k,v); } catch(e) {} }
+function lsRemove(k) { try { localStorage.removeItem(k); } catch(e) {} }
+
+// ===== APIキー設定 =====
+function saveApiKey() {
+  var k = document.getElementById('apiKeyInput').value.trim();
+  if (!k) { showToast('APIキーをにゅうりょくしてください'); return; }
+  if (k.indexOf('sk-ant-') !== 0) { showToast('正しいAPIキーを入力してください（sk-ant-で始まります）'); return; }
+  lsSet('furi_apikey', k);
+  showToast('✅ 保存しました！');
+  showPage('pgLogin');
 }
+function changeApiKey() {
+  var k = document.getElementById('stApiKey').value.trim();
+  if (!k) { showToast('APIキーをにゅうりょくしてください'); return; }
+  lsSet('furi_apikey', k);
+  showToast('✅ APIキーを変更しました！');
+}
+function getApiKey() { return lsGet('furi_apikey') || ''; }
 
 // ===== ページ切り替え =====
 function showPage(id) {
   var pages = document.querySelectorAll('.page');
-  for (var i = 0; i < pages.length; i++) {
-    pages[i].classList.remove('show');
-  }
-  document.getElementById(id).classList.add('show');
-  window.scrollTo(0, 0);
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
-  if (id === 'pgSetting') loadSettingPage();
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('show');
+  var pg = document.getElementById(id);
+  pg.classList.add('show');
+  pg.scrollTop = 0;
+  if (id === 'pgSetting') { loadSettingPage(); }
 }
 
 // ===== ログイン =====
+function getNames() {
+  var s = lsGet('furi_names');
+  try { return s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_NAMES)); } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_NAMES)); }
+}
 function onClassChange() {
   var cls = document.getElementById('selClass').value;
   var sel = document.getElementById('selName');
   sel.innerHTML = '<option value="">なまえをえらんでください</option>';
   if (!cls) return;
-  var ns = getNames();
-  var list = ns[cls] || [];
+  var list = getNames()[cls] || [];
   for (var i = 0; i < list.length; i++) {
     var o = document.createElement('option');
-    o.value = list[i];
-    o.textContent = list[i];
-    sel.appendChild(o);
+    o.value = list[i]; o.textContent = list[i]; sel.appendChild(o);
   }
 }
-
 function doLogin() {
   var cls = document.getElementById('selClass').value;
   var name = document.getElementById('selName').value;
   if (!cls || !name) { showToast('クラスとなまえをえらんでね！'); return; }
   currentUser = { cls: cls, name: name, isTeacher: false };
-  try { localStorage.setItem('furi_user', JSON.stringify(currentUser)); } catch(e) {}
+  lsSet('furi_user', JSON.stringify(currentUser));
   showApp();
 }
-
 function doTeacher() {
   currentUser = { cls: '先生', name: '先生', isTeacher: true };
-  try { localStorage.setItem('furi_user', JSON.stringify(currentUser)); } catch(e) {}
+  lsSet('furi_user', JSON.stringify(currentUser));
   showApp();
   switchTab(2);
 }
-
 function showApp() {
   showPage('pgApp');
-  window.scrollTo(0, 0);
-  var u = document.getElementById('hdrUser');
-  if (currentUser.isTeacher) {
-    u.textContent = '👩‍🏫先生';
-    document.getElementById('hdrTitle').textContent = '👥 みんなのふりかえり';
-  } else {
-    u.textContent = currentUser.cls + '年 ' + currentUser.name;
-    document.getElementById('hdrTitle').textContent = '✏️ かく';
-  }
+  document.getElementById('hdrUser').textContent = currentUser.isTeacher ? '👩‍🏫先生' : currentUser.cls + '年 ' + currentUser.name;
+  switchTab(currentUser.isTeacher ? 2 : 0);
 }
-
 function goHome() {
   currentUser = null;
-  try { localStorage.removeItem('furi_user'); } catch(e) {}
+  lsRemove('furi_user');
   showPage('pgLogin');
-  window.scrollTo(0, 0);
 }
 
-// ===== タブ切り替え =====
-var TAB_IDS = ['tabWrite','tabHistory','tabAll'];
-var TAB_TITLES = ['✏️ かく','📚 きろく','👥 みんな'];
-
+// ===== タブ =====
 function switchTab(idx) {
-  for (var i = 0; i < TAB_IDS.length; i++) {
-    document.getElementById(TAB_IDS[i]).style.display = i === idx ? 'block' : 'none';
+  for (var i = 0; i < TABS.length; i++) {
+    document.getElementById(TABS[i]).style.display = i === idx ? 'block' : 'none';
     document.getElementById('tn' + i).classList.toggle('active', i === idx);
   }
-  document.getElementById('hdrTitle').textContent = TAB_TITLES[idx];
-  currentTab = idx;
-  if (idx === 1) { histFilter = 'all'; var fcs = document.querySelectorAll('.fc'); for(var fi=0;fi<fcs.length;fi++){fcs[fi].classList.remove('on');} if(fcs[0])fcs[0].classList.add('on'); renderHistory(); }
+  document.getElementById('hdrTitle').textContent = TITLES[idx];
+  if (idx === 1) renderHistory();
 }
 
 // ===== 入力 =====
 function pickChip(el, val) {
   var chips = document.querySelectorAll('#chipRow .chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('on');
-  el.classList.add('on');
-  currentSubject = val;
+  el.classList.add('on'); currentSubject = val;
 }
-
 function pickFeel(el, val) {
   var btns = document.querySelectorAll('.feel-btn');
   for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
-  el.classList.add('on');
-  currentFeel = val;
+  el.classList.add('on'); currentFeel = val;
 }
-
 function setStar(type, val) {
-  if (type === 'e') effortVal = val;
-  else underVal = val;
-  var id = type === 'e' ? 'sgEffort' : 'sgUnder';
-  var stars = document.getElementById(id).querySelectorAll('.star');
-  for (var i = 0; i < stars.length; i++) {
-    stars[i].classList.toggle('on', i < val);
-  }
+  if (type === 'e') effortVal = val; else underVal = val;
+  var stars = document.getElementById(type === 'e' ? 'sgE' : 'sgU').querySelectorAll('.star');
+  for (var i = 0; i < stars.length; i++) stars[i].classList.toggle('on', i < val);
 }
-
 function updateChar() {
   document.getElementById('charNum').textContent = document.getElementById('mainText').value.length;
 }
@@ -529,45 +512,36 @@ function saveRecord() {
   var ocr = document.getElementById('ocrResult').textContent || '';
   var now = new Date();
   var rec = {
-    id: now.getTime(),
-    timestamp: now.getTime(),
-    date: now.toLocaleDateString('ja-JP', {year:'numeric',month:'long',day:'numeric',weekday:'short'}),
-    cls: currentUser.cls,
-    name: currentUser.name,
-    subject: currentSubject,
-    feel: currentFeel,
-    effort: effortVal,
-    understand: underVal,
-    text: text,
-    aiComment: ai,
-    ocrText: ocr,
-    teacherComment: ''
+    id: now.getTime(), timestamp: now.getTime(),
+    date: now.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}),
+    cls: currentUser.cls, name: currentUser.name,
+    subject: currentSubject, feel: currentFeel,
+    effort: effortVal, understand: underVal,
+    text: text, aiComment: ai, ocrText: ocr, teacherComment: ''
   };
   var key = 'furi_' + currentUser.cls + '_' + currentUser.name;
   var list = [];
-  try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+  try { list = JSON.parse(lsGet(key) || '[]'); } catch(e) {}
   list.unshift(rec);
-  try { localStorage.setItem(key, JSON.stringify(list)); } catch(e) {}
+  lsSet(key, JSON.stringify(list));
   // 自動エクスポート
   try {
-    var blob = new Blob([JSON.stringify(list, null, 2)], {type: 'application/json'});
+    var blob = new Blob([JSON.stringify(list,null,2)],{type:'application/json'});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    var now2 = new Date();
-    var stamp = now2.getFullYear() + ('0'+(now2.getMonth()+1)).slice(-2) + ('0'+now2.getDate()).slice(-2) + '_' + ('0'+now2.getHours()).slice(-2) + ('0'+now2.getMinutes()).slice(-2);
-    a.download = 'furi_' + currentUser.cls + '_' + currentUser.name + '_' + stamp + '.json';
+    var stamp = now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2)+'_'+('0'+now.getHours()).slice(-2)+('0'+now.getMinutes()).slice(-2);
+    a.download = 'furi_'+currentUser.cls+'_'+currentUser.name+'_'+stamp+'.json';
     a.click();
     URL.revokeObjectURL(a.href);
   } catch(e) {}
-  showToast('💾 ほぞんしました！（ファイルもほぞんされました）');
+  showToast('💾 ほぞんしました！');
   resetForm();
 }
-
 function resetForm() {
   document.getElementById('mainText').value = '';
   document.getElementById('charNum').textContent = '0';
   currentSubject = ''; currentFeel = ''; effortVal = 0; underVal = 0;
-  var els = document.querySelectorAll('.chip, .feel-btn, .star');
+  var els = document.querySelectorAll('.chip,.feel-btn,.star');
   for (var i = 0; i < els.length; i++) els[i].classList.remove('on');
   document.getElementById('aiBox').classList.remove('show');
   document.getElementById('aiText').innerHTML = '';
@@ -581,46 +555,46 @@ function resetForm() {
 function getAI() {
   var text = document.getElementById('mainText').value.trim();
   if (!text) { showToast('さきにふりかえりをかいてね！'); return; }
-  var key = getApiKey();
-  if (!key) { showToast('APIキーが設定されていません'); return; }
+  var apiKey = getApiKey();
+  if (!apiKey) { showToast('APIキーが設定されていません'); return; }
   var btn = document.getElementById('btnAI');
   btn.disabled = true; btn.textContent = '⏳ かんがえています...';
   var box = document.getElementById('aiBox');
   var txt = document.getElementById('aiText');
   box.classList.add('show');
-  txt.innerHTML = '<div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
-  // 学年に応じた漢字レベルの指示
+  txt.innerHTML = '<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
   var grade = parseInt(currentUser.cls) || 0;
   var gradePrompt = '';
-  if (grade === 1) {
-    gradePrompt = '【学年：小学1年生】ひらがなとカタカナだけを使ってください。漢字は一切使わないでください。\n\n';
-  } else if (grade === 2) {
-    gradePrompt = '【学年：小学2年生】1・2年生で習う漢字（山、川、木、学校、先生、友、休み、気など）だけ使ってよいです。それ以外はひらがなで書いてください。\n\n';
-  } else if (grade === 3) {
-    gradePrompt = '【学年：小学3年生】3年生までに習う漢字を使ってください。難しい漢字にはふりがなをつけてください。\n\n';
-  } else if (grade === 4) {
-    gradePrompt = '【学年：小学4年生】4年生までに習う漢字を使ってください。難しい漢字にはふりがなをつけてください。\n\n';
-  } else if (grade === 5) {
-    gradePrompt = '【学年：小学5年生】5年生までに習う漢字を自由に使ってください。\n\n';
-  } else if (grade === 6) {
-    gradePrompt = '【学年：小学6年生】小学校で習う漢字を自由に使ってください。\n\n';
-  } else {
-    gradePrompt = '【学年：不明】わかりやすい言葉で書いてください。\n\n';
-  }
-  var body = JSON.stringify({
-    model: 'claude-sonnet-4-20250514',
-    max_tokens: 300,
-    messages: [{
-      role: 'user',
-      content: gradePrompt + 'あなたは小学校の先生です。児童が書いた振り返りに、やさしくあたたかいコメントをしてください。\n\n【コメントの方針】\n以下の「ふりかえりの3要素」を意識してコメントしてください。\n1.【知識・技能】何がわかったか（内容・成果）を認め、具体的にほめる。\n2.【思考・判断・表現】どのように学んだか（方法・プロセス）に気づかせる。\n3.【主体的な態度】次はどうしたいかにつながる言葉がけをする。\n\n【ルール】\n・「楽しかった」「わかった」だけで終わらず、自分の成長に気づかせる言葉をかける。\n・具体的な事実と次の目標をセットにする（例：「〇〇ができたね。次は〜してみよう」）。\n・うまくいかなかった時は「作戦会議」として、原因と改善策を一緒に考える。\n・メタ認知を促す（「前はできなかったのに、今日はできたね」など）。\n・150文字以内で書く。絵文字を1〜2個使う。\n・コメント本文だけを出力すること。タイトル・見出し・解説・文字数・箇条書きなどは一切出力しないこと。\n\n振り返り：' + text + (currentSubject ? '\n科目：' + currentSubject : '') + (currentFeel ? '\n気持ち：' + currentFeel : '')
-    }]
-  });
+  if (grade===1) gradePrompt='【学年：1年生】ひらがなとカタカナだけ使ってください。漢字は一切使わないでください。\n\n';
+  else if (grade===2) gradePrompt='【学年：2年生】1・2年生で習う簡単な漢字だけ使ってください。それ以外はひらがなで。\n\n';
+  else if (grade===3) gradePrompt='【学年：3年生】3年生までに習う漢字を使ってください。難しい漢字にはふりがなをつけてください。\n\n';
+  else if (grade===4) gradePrompt='【学年：4年生】4年生までに習う漢字を使ってください。\n\n';
+  else if (grade===5) gradePrompt='【学年：5年生】5年生までに習う漢字を使ってください。\n\n';
+  else if (grade===6) gradePrompt='【学年：6年生】小学校で習う漢字を自由に使ってください。\n\n';
+  var prompt = gradePrompt +
+    'あなたは小学校の先生です。児童が書いた振り返りに、やさしくあたたかいコメントをしてください。\n\n' +
+    '【コメントの方針】\n' +
+    '以下の「ふりかえりの3要素」を意識してください。\n' +
+    '1.【知識・技能】何がわかったか（内容・成果）を認め、具体的にほめる。\n' +
+    '2.【思考・判断・表現】どのように学んだか（方法・プロセス）に気づかせる。\n' +
+    '3.【主体的な態度】次はどうしたいかにつながる言葉がけをする。\n\n' +
+    '【ルール】\n' +
+    '・「楽しかった」「わかった」だけで終わらず、自分の成長に気づかせる言葉をかける。\n' +
+    '・具体的な事実と次の目標をセットにする（例：「〇〇ができたね。次は〜してみよう」）。\n' +
+    '・150文字以内。絵文字を1〜2個使う。\n' +
+    '・コメント本文だけを出力すること。タイトル・見出し・解説・文字数などは出力しないこと。\n\n' +
+    '振り返り：' + text +
+    (currentSubject ? '\n科目：' + currentSubject : '') +
+    (currentFeel ? '\n気持ち：' + currentFeel : '');
   fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: body
-  }).then(function(r) { return r.json(); }).then(function(d) {
-    txt.textContent = (d.content && d.content[0]) ? d.content[0].text : 'エラーが発生しました。';
+    headers: {'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+    body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,messages:[{role:'user',content:prompt}]})
+  }).then(function(r) {
+    return r.json();
+  }).then(function(d) {
+    if (d.error) { txt.textContent = 'エラー：' + d.error.message; }
+    else { txt.textContent = (d.content && d.content[0]) ? d.content[0].text : 'エラーが発生しました。'; }
     btn.disabled = false; btn.textContent = '🤖 AIにコメントをもらう';
   }).catch(function(e) {
     txt.textContent = 'つながりませんでした：' + e.message;
@@ -630,33 +604,20 @@ function getAI() {
 
 // ===== OCR =====
 function doOCR(e) {
-  var file = e.target.files[0];
-  if (!file) return;
+  var file = e.target.files[0]; if (!file) return;
   var img = document.getElementById('ocrImg');
-  img.src = URL.createObjectURL(file);
-  img.style.display = 'block';
+  img.src = URL.createObjectURL(file); img.style.display = 'block';
   var prog = document.getElementById('ocrProg');
   var fill = document.getElementById('progFill');
   var stat = document.getElementById('ocrStat');
   var res = document.getElementById('ocrResult');
-  prog.style.display = 'block';
-  fill.style.width = '20%';
-  stat.textContent = 'よみとっています...';
+  prog.style.display = 'block'; fill.style.width = '20%'; stat.textContent = 'よみとっています...';
   res.classList.remove('show');
   document.getElementById('btnOcrCopy').style.display = 'none';
-  var key = getApiKey();
-  if (!key) {
-    prog.style.display = 'none';
-    res.textContent = 'APIキーが設定されていません。先生設定でAPIキーをにゅうりょくしてください。';
-    res.classList.add('show');
-    return;
-  }
+  var apiKey = getApiKey();
+  if (!apiKey) { prog.style.display='none'; res.textContent='APIキーが設定されていません。'; res.classList.add('show'); return; }
   var reader = new FileReader();
   reader.onload = function(ev) {
-    var b64 = ev.target.result.split(',')[1];
-    var mtype = file.type || 'image/jpeg';
-    fill.style.width = '50%';
-    // 画像縮小
     var image = new Image();
     image.onload = function() {
       var canvas = document.createElement('canvas');
@@ -664,50 +625,39 @@ function doOCR(e) {
       canvas.width = Math.round(image.width * scale);
       canvas.height = Math.round(image.height * scale);
       canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-      var finalB64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
-      fill.style.width = '70%';
-      stat.textContent = 'AIがよみとっています...';
+      var b64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+      fill.style.width = '60%'; stat.textContent = 'AIがよみとっています...';
       fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          messages: [{ role: 'user', content: [
-            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: finalB64 }},
-            { type: 'text', text: 'この画像に書かれている文字をすべてよみとってください。ノートや教科書、プリントの可能性があります。書かれている文字をそのまま出力してください。説明や前置きは不要です。' }
-          ]}]
-        })
-      }).then(function(r) { return r.json(); }).then(function(d) {
-        prog.style.display = 'none';
-        if (d.error) { res.textContent = 'APIエラー：' + d.error.message; res.classList.add('show'); return; }
-        var text = (d.content && d.content[0]) ? d.content[0].text : '';
+        headers: {'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+        body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},
+          {type:'text',text:'この画像に書かれている文字をすべてよみとってください。書かれている文字をそのまま出力してください。説明や前置きは不要です。'}
+        ]}]})
+      }).then(function(r){return r.json();}).then(function(d){
+        prog.style.display='none';
+        if (d.error) { res.textContent='エラー：'+d.error.message; res.classList.add('show'); return; }
+        var text = (d.content&&d.content[0])?d.content[0].text:'';
         if (text.trim()) {
-          res.textContent = text.trim();
-          res.classList.add('show');
-          document.getElementById('btnOcrCopy').style.display = 'inline-block';
+          res.textContent=text.trim(); res.classList.add('show');
+          document.getElementById('btnOcrCopy').style.display='inline-block';
           showToast('📷 よみとれました！');
         } else {
-          res.textContent = 'もじをよみとれませんでした。明るい場所でまっすぐ撮ってみてね。';
-          res.classList.add('show');
+          res.textContent='もじをよみとれませんでした。明るい場所でまっすぐ撮ってみてね。'; res.classList.add('show');
         }
-      }).catch(function(err) {
-        prog.style.display = 'none';
-        res.textContent = 'エラー：' + err.message;
-        res.classList.add('show');
+      }).catch(function(err){
+        prog.style.display='none'; res.textContent='エラー：'+err.message; res.classList.add('show');
       });
     };
     image.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
-
 function ocrCopy() {
   var t = document.getElementById('ocrResult').textContent;
   var ta = document.getElementById('mainText');
-  ta.value = (ta.value ? ta.value + '\n' : '') + t;
-  updateChar();
-  showToast('📋 うつしました！');
+  ta.value = (ta.value ? ta.value+'\n' : '') + t;
+  updateChar(); showToast('📋 うつしました！');
 }
 
 // ===== 履歴 =====
@@ -715,182 +665,109 @@ function setFilter(v, el) {
   histFilter = v;
   var fcs = document.querySelectorAll('.fc');
   for (var i = 0; i < fcs.length; i++) fcs[i].classList.remove('on');
-  el.classList.add('on');
-  renderHistory();
+  el.classList.add('on'); renderHistory();
 }
-
 function renderHistory() {
   var list = document.getElementById('histList');
   var key = 'furi_' + currentUser.cls + '_' + currentUser.name;
   var recs = [];
-  try { recs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+  try { recs = JSON.parse(lsGet(key) || '[]'); } catch(e) {}
   if (histFilter !== 'all') {
-    var filtered = [];
-    for (var fi = 0; fi < recs.length; fi++) {
-      if (recs[fi].subject === histFilter) filtered.push(recs[fi]);
-    }
-    recs = filtered;
+    var tmp = [];
+    for (var fi = 0; fi < recs.length; fi++) { if (recs[fi].subject === histFilter) tmp.push(recs[fi]); }
+    recs = tmp;
   }
-  // リストをクリア
   while (list.firstChild) list.removeChild(list.firstChild);
   if (!recs.length) {
-    var empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.innerHTML = '<div class="empty-icon">📭</div><p>まだふりかえりがないよ！<br>かいてみよう</p>';
-    list.appendChild(empty);
-    return;
+    var em = document.createElement('div'); em.className = 'empty';
+    em.innerHTML = '<div class="empty-icon">📭</div><p>まだふりかえりがないよ！<br>かいてみよう</p>';
+    list.appendChild(em); return;
   }
   for (var i = 0; i < recs.length; i++) {
     var r = recs[i];
-    var card = document.createElement('div');
-    card.className = 'hist-card';
-    // メタ情報
-    var meta = document.createElement('div');
-    meta.className = 'hist-meta';
-    var dateSpan = document.createElement('span');
-    dateSpan.textContent = r.date || '';
-    meta.appendChild(dateSpan);
-    if (r.subject) {
-      var subTag = document.createElement('span');
-      subTag.className = 'tag tag-blue';
-      subTag.textContent = r.subject;
-      meta.appendChild(subTag);
-    }
-    if (r.feel) {
-      var feelSpan = document.createElement('span');
-      feelSpan.textContent = r.feel;
-      meta.appendChild(feelSpan);
-    }
-    if (r.effort) {
-      var efSpan = document.createElement('span');
-      efSpan.textContent = 'がんばり' + '⭐'.repeat(r.effort);
-      meta.appendChild(efSpan);
-    }
-    if (r.understand) {
-      var unSpan = document.createElement('span');
-      unSpan.textContent = 'わかった' + '⭐'.repeat(r.understand);
-      meta.appendChild(unSpan);
-    }
+    var card = document.createElement('div'); card.className = 'hist-card';
+    var meta = document.createElement('div'); meta.className = 'hist-meta';
+    var ds = document.createElement('span'); ds.textContent = r.date||''; meta.appendChild(ds);
+    if (r.subject) { var st=document.createElement('span'); st.className='tag tag-blue'; st.textContent=r.subject; meta.appendChild(st); }
+    if (r.feel) { var fs=document.createElement('span'); fs.textContent=r.feel; meta.appendChild(fs); }
+    if (r.effort) { var es=document.createElement('span'); es.textContent='がんばり'+'⭐'.repeat(r.effort); meta.appendChild(es); }
+    if (r.understand) { var us=document.createElement('span'); us.textContent='わかった'+'⭐'.repeat(r.understand); meta.appendChild(us); }
     card.appendChild(meta);
-    // 本文
-    var textDiv = document.createElement('div');
-    textDiv.className = 'hist-text';
-    textDiv.textContent = r.text || '';
-    card.appendChild(textDiv);
-    // AIコメント
-    if (r.aiComment) {
-      var aiDiv = document.createElement('div');
-      aiDiv.className = 'hist-ai';
-      aiDiv.textContent = '🤖 AI：' + r.aiComment;
-      card.appendChild(aiDiv);
-    }
-    // 先生コメント
-    if (r.teacherComment) {
-      var tcDiv = document.createElement('div');
-      tcDiv.className = 'hist-tc';
-      tcDiv.textContent = '👩‍🏫 先生：' + r.teacherComment;
-      card.appendChild(tcDiv);
-    }
-    // OCRテキスト
-    if (r.ocrText) {
-      var ocrDiv = document.createElement('div');
-      ocrDiv.className = 'hist-ocr';
-      ocrDiv.textContent = '📷 ' + r.ocrText.slice(0, 60) + (r.ocrText.length > 60 ? '...' : '');
-      card.appendChild(ocrDiv);
-    }
+    var td=document.createElement('div'); td.className='hist-text'; td.textContent=r.text||''; card.appendChild(td);
+    if (r.aiComment) { var ad=document.createElement('div'); ad.className='hist-ai'; ad.textContent='🤖 AI：'+r.aiComment; card.appendChild(ad); }
+    if (r.teacherComment) { var tcd=document.createElement('div'); tcd.className='hist-tc'; tcd.textContent='👩‍🏫 先生：'+r.teacherComment; card.appendChild(tcd); }
+    if (r.ocrText) { var od=document.createElement('div'); od.className='hist-ocr'; od.textContent='📷 '+r.ocrText.slice(0,60)+(r.ocrText.length>60?'...':''); card.appendChild(od); }
     list.appendChild(card);
   }
 }
 
-// ===== みんなの振り返り =====
-function loadFromStorage() {
+// ===== みんな =====
+function loadStorage() {
   var all = [];
   try {
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (k && k.indexOf('furi_') === 0 && k !== 'furi_user' && k !== 'furi_apikey' && k !== 'furi_names') {
-        try { all = all.concat(JSON.parse(localStorage.getItem(k) || '[]')); } catch(e) {}
+        try { all = all.concat(JSON.parse(lsGet(k)||'[]')); } catch(e) {}
       }
     }
   } catch(e) {}
   if (!all.length) { showToast('データがまだありません'); return; }
-  all.sort(function(a,b) { return b.timestamp - a.timestamp; });
-  renderAll(all);
-  showToast('✅ ' + all.length + '件よみこみました');
+  all.sort(function(a,b){return b.timestamp-a.timestamp;});
+  renderAll(all); showToast('✅ '+all.length+'件よみこみました');
 }
-
-function loadFromJSON(e) {
-  var files = e.target.files;
-  var all = [], done = 0;
+function loadJSON(e) {
+  var files = e.target.files; var all = []; var done = 0;
   if (!files.length) return;
   for (var i = 0; i < files.length; i++) {
     (function(file) {
       var r = new FileReader();
       r.onload = function(ev) {
-        try {
-          var d = JSON.parse(ev.target.result);
-          if (Array.isArray(d)) all = all.concat(d);
-          else if (d.records) all = all.concat(d.records);
-        } catch(er) {}
-        done++;
-        if (done === files.length) {
-          all.sort(function(a,b) { return b.timestamp - a.timestamp; });
-          renderAll(all);
-          showToast('✅ ' + all.length + '件よみこみました');
-        }
+        try { var d=JSON.parse(ev.target.result); all=all.concat(Array.isArray(d)?d:(d.records||[])); } catch(er) {}
+        if (++done===files.length) { all.sort(function(a,b){return b.timestamp-a.timestamp;}); renderAll(all); showToast('✅ '+all.length+'件よみこみました'); }
       };
       r.readAsText(file);
     })(files[i]);
   }
 }
-
 function renderAll(recs) {
   var list = document.getElementById('allList');
   list._recs = recs;
-  if (!recs.length) { list.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>データがありません</p></div>'; return; }
+  if (!recs.length) { list.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>データがありません</p></div>'; return; }
   var html = '';
   for (var i = 0; i < recs.length; i++) {
     var r = recs[i];
-    html += '<div class="all-item">';
-    html += '<div class="all-name"><span>' + esc(r.cls||r.class||'') + '年 ' + esc(r.name||'') + '</span>';
-    if (r.subject) html += '<span class="tag tag-blue">' + esc(r.subject) + '</span>';
-    if (r.feel) html += '<span>' + esc(r.feel) + '</span>';
-    html += '<span style="font-size:11px;color:#94a3b8;font-weight:400">' + esc(r.date||'') + '</span></div>';
-    html += '<div style="font-size:14px;line-height:1.7">' + esc(r.text||'') + '</div>';
-    if (r.aiComment) html += '<div class="hist-ai">🤖 ' + esc(r.aiComment) + '</div>';
-    html += '<input class="tc-input" placeholder="先生のコメントを入力..." value="' + esc(r.teacherComment||'') + '" id="tc' + i + '">';
-    html += '<button class="tc-save-btn" onclick="saveTC(' + i + ')">💬 コメントをほぞんする</button>';
-    html += '</div>';
+    html += '<div class="all-item"><div class="all-name"><span>'+(r.cls||r.class||'')+'年 '+(r.name||'')+'</span>';
+    if (r.subject) html += '<span class="tag tag-blue">'+r.subject+'</span>';
+    if (r.feel) html += '<span>'+r.feel+'</span>';
+    html += '<span style="font-size:11px;color:#94a3b8;font-weight:400">'+(r.date||'')+'</span></div>';
+    html += '<div style="font-size:14px;line-height:1.7">'+(r.text||'')+'</div>';
+    if (r.aiComment) html += '<div class="hist-ai">🤖 '+r.aiComment+'</div>';
+    html += '<input class="tc-input" placeholder="先生のコメントを入力..." value="'+(r.teacherComment||'')+'" id="tc'+i+'">';
+    html += '<button class="tc-save-btn" onclick="saveTC('+i+')">💬 コメントをほぞんする</button></div>';
   }
   list.innerHTML = html;
 }
-
 function saveTC(i) {
   var list = document.getElementById('allList');
   if (!list._recs) return;
   var rec = list._recs[i];
-  rec.teacherComment = document.getElementById('tc' + i).value;
-  var k = 'furi_' + (rec.cls||rec.class||'') + '_' + (rec.name||'');
+  rec.teacherComment = document.getElementById('tc'+i).value;
+  var k = 'furi_'+(rec.cls||rec.class||'')+'_'+(rec.name||'');
   try {
-    var recs = JSON.parse(localStorage.getItem(k) || '[]');
-    for (var j = 0; j < recs.length; j++) {
-      if (recs[j].id === rec.id) { recs[j].teacherComment = rec.teacherComment; break; }
-    }
-    localStorage.setItem(k, JSON.stringify(recs));
+    var recs = JSON.parse(lsGet(k)||'[]');
+    for (var j = 0; j < recs.length; j++) { if (recs[j].id===rec.id) { recs[j].teacherComment=rec.teacherComment; break; } }
+    lsSet(k, JSON.stringify(recs));
   } catch(e) {}
   showToast('💬 コメントをほぞんしました');
 }
 
-// ===== 設定 =====
-function getApiKey() { try { return localStorage.getItem('furi_apikey') || ''; } catch(e) { return ''; } }
-function getNames() { try { var s = localStorage.getItem('furi_names'); return s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_NAMES)); } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_NAMES)); } }
-
+// ===== 先生設定 =====
 function loadSettingPage() {
+  var el = document.getElementById('stApiKey');
+  if (el) el.value = getApiKey();
   renderNameList();
 }
-
-
-
 function renderNameList() {
   var ns = getNames();
   var div = document.getElementById('nameList');
@@ -898,17 +775,15 @@ function renderNameList() {
   var html = '';
   var keys = Object.keys(ns).sort(function(a,b){return Number(a)-Number(b);});
   for (var i = 0; i < keys.length; i++) {
-    var cls = keys[i];
-    var list = ns[cls] || [];
-    html += '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:5px">' + cls + '年生</div><div>';
+    var cls = keys[i]; var list = ns[cls]||[];
+    html += '<div style="margin-bottom:10px"><div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:5px">'+cls+'年生</div><div>';
     for (var j = 0; j < list.length; j++) {
-      html += '<span class="name-chip">' + esc(list[j]) + '<button onclick="removeName(\'' + cls + '\',\'' + esc(list[j]) + '\')">×</button></span>';
+      html += '<span class="name-chip">'+list[j]+'<button onclick="removeName(\''+cls+'\',\''+list[j]+'\')">×</button></span>';
     }
     html += '</div></div>';
   }
   div.innerHTML = html || '<p style="color:#94a3b8;font-size:13px">まだ登録されていません</p>';
 }
-
 function addName() {
   var cls = document.getElementById('addCls').value;
   var name = document.getElementById('addName').value.trim();
@@ -916,41 +791,33 @@ function addName() {
   var ns = getNames();
   if (!ns[cls]) ns[cls] = [];
   if (ns[cls].indexOf(name) < 0) ns[cls].push(name);
-  try { localStorage.setItem('furi_names', JSON.stringify(ns)); } catch(e) {}
+  lsSet('furi_names', JSON.stringify(ns));
   document.getElementById('addName').value = '';
-  renderNameList();
-  showToast('追加しました！');
+  renderNameList(); showToast('追加しました！');
 }
-
 function removeName(cls, name) {
   var ns = getNames();
-  ns[cls] = (ns[cls] || []).filter(function(n) { return n !== name; });
-  try { localStorage.setItem('furi_names', JSON.stringify(ns)); } catch(e) {}
+  ns[cls] = (ns[cls]||[]).filter(function(n){return n!==name;});
+  lsSet('furi_names', JSON.stringify(ns));
   renderNameList();
 }
-
 function exportData() {
   if (!currentUser) { showToast('さきにログインしてください'); return; }
-  var key = 'furi_' + currentUser.cls + '_' + currentUser.name;
+  var key = 'furi_'+currentUser.cls+'_'+currentUser.name;
   var recs = [];
-  try { recs = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
-  var blob = new Blob([JSON.stringify(recs, null, 2)], {type: 'application/json'});
+  try { recs = JSON.parse(lsGet(key)||'[]'); } catch(e) {}
+  var blob = new Blob([JSON.stringify(recs,null,2)],{type:'application/json'});
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'furi_' + (currentUser.cls||'') + '_' + (currentUser.name||'') + '.json';
-  a.click();
-  showToast('📤 エクスポートしました！');
+  a.download = 'furi_'+(currentUser.cls||'')+'_'+(currentUser.name||'')+'.json';
+  a.click(); showToast('📤 エクスポートしました！');
 }
 
 // ===== ユーティリティ =====
-function esc(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
 function showToast(msg) {
   var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(function() { t.classList.remove('show'); }, 2600);
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');}, 2600);
 }
 </script>
 </body>
