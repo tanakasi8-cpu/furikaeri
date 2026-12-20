@@ -595,7 +595,7 @@ function getAI() {
   fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
-    body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,messages:[{role:'user',content:prompt}]})
+    body: JSON.stringify({model:'claude-sonnet-5-5',max_tokens:300,messages:[{role:'user',content:prompt}]})
   }).then(function(r) {
     return r.json();
   }).then(function(d) {
@@ -636,7 +636,7 @@ function doOCR(e) {
       fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: {'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
-        body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:[
+        body: JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1000,messages:[{role:'user',content:[
           {type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},
           {type:'text',text:'この画像に書かれている文字をすべてよみとってください。書かれている文字をそのまま出力してください。説明や前置きは不要です。'}
         ]}]})
